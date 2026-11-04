@@ -1,0 +1,8 @@
+jenkins:
+  systemMessage: "Lab 8: CI/CD pipeline for saucedemo autotests"
+  numExecutors: 2
+tool:
+  allure:
+    installations:
+      - name: "allure"
+        home: "/opt/allure-2.46.1"

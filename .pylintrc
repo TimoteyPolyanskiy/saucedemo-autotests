@@ -1,0 +1,7 @@
+[MAIN]
+# Page object methods and tests are described by their Allure step titles,
+# so separate docstrings would only repeat them.
+disable=missing-module-docstring,
+        missing-class-docstring,
+        missing-function-docstring
+max-line-length=100
