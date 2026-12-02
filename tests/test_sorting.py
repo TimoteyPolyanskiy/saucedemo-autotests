@@ -1,27 +1,37 @@
 import allure
+import pytest
 
+from tests.flows import login_as_standard_user
 from pages.inventory_page import InventoryPage
-from pages.login_page import LoginPage
-from utils.config import PASSWORD, STANDARD_USER
+
+
+def _is_sorted_by_name(names, descending):
+    return names == sorted(names, reverse=descending)
+
+
+def _is_sorted_by_price(prices, descending):
+    return prices == sorted(prices, reverse=descending)
 
 
 @allure.feature("Каталог товарів")
 @allure.story("Сортування")
-@allure.title("Сортування за ціною від меншої до більшої")
-def test_sort_by_price_low_to_high(driver):
-    LoginPage(driver).open().login(STANDARD_USER, PASSWORD)
-    inventory = InventoryPage(driver)
-    inventory.sort_by("Price (low to high)")
-    prices = inventory.get_item_prices()
-    assert prices == sorted(prices)
+@allure.title("Сортування: {option}")
+@allure.severity(allure.severity_level.NORMAL)
+@pytest.mark.parametrize("option, by_price, descending", [
+    (InventoryPage.SORT_NAME_ASC, False, False),
+    (InventoryPage.SORT_NAME_DESC, False, True),
+    (InventoryPage.SORT_PRICE_ASC, True, False),
+    (InventoryPage.SORT_PRICE_DESC, True, True),
+], ids=["name_a_z", "name_z_a", "price_low_high", "price_high_low"])
+def test_sorting(driver, option, by_price, descending):
+    inventory = login_as_standard_user(driver)
+    default_names = inventory.get_item_names()
+    assert len(default_names) == 6
 
-
-@allure.feature("Каталог товарів")
-@allure.story("Сортування")
-@allure.title("Сортування за назвою від Z до A")
-def test_sort_by_name_z_to_a(driver):
-    LoginPage(driver).open().login(STANDARD_USER, PASSWORD)
-    inventory = InventoryPage(driver)
-    inventory.sort_by("Name (Z to A)")
-    names = inventory.get_item_names()
-    assert names == sorted(names, reverse=True)
+    inventory.sort_by(option)
+    assert inventory.get_selected_sort() == option
+    if by_price:
+        assert _is_sorted_by_price(inventory.get_item_prices(), descending)
+    else:
+        assert _is_sorted_by_name(inventory.get_item_names(), descending)
+    assert sorted(inventory.get_item_names()) == sorted(default_names)
