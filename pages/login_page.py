@@ -17,7 +17,7 @@ class LoginPage(BasePage):
         self.open_url(BASE_URL)
         return self
 
-    @allure.step("Користувач вводить логін «{username}»")
+    @allure.step("Користувач вводить логін {username}")
     def enter_username(self, username):
         self.type_text(self.USERNAME_INPUT, username)
 
@@ -29,7 +29,7 @@ class LoginPage(BasePage):
     def click_login(self):
         self.click(self.LOGIN_BUTTON)
 
-    @allure.step("Користувач входить як «{username}»")
+    @allure.step("Користувач входить як {username}")
     def login(self, username, password):
         self.enter_username(username)
         self.enter_password(password)

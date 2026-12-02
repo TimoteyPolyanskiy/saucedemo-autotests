@@ -16,7 +16,7 @@ class CartPage(BasePage):
         self.wait_for_url("/cart.html")
         return [item.text for item in self.find_all(self.ITEM_NAMES)]
 
-    @allure.step("Користувач видаляє з кошика товар «{name}»")
+    @allure.step("Користувач видаляє з кошика товар {name}")
     def remove_item(self, name):
         self.click((By.XPATH, self.REMOVE_BUTTON.format(name)))
 

@@ -28,11 +28,11 @@ class InventoryPage(BasePage):
         self.wait_for_url("/inventory.html")
         return self.get_text(self.TITLE) == "Products"
 
-    @allure.step("Користувач додає до кошика товар «{name}»")
+    @allure.step("Користувач додає до кошика товар {name}")
     def add_to_cart(self, name):
         self.click((By.XPATH, self.ITEM_BUTTON.format(name)))
 
-    @allure.step("Користувач прибирає з кошика товар «{name}» на сторінці каталогу")
+    @allure.step("Користувач прибирає з кошика товар {name} на сторінці каталогу")
     def remove_from_cart(self, name):
         self.click((By.XPATH, self.ITEM_BUTTON.format(name)))
 
@@ -48,7 +48,7 @@ class InventoryPage(BasePage):
     def open_cart(self):
         self.click(self.CART_LINK)
 
-    @allure.step("Користувач сортує товари: «{option}»")
+    @allure.step("Користувач сортує товари: {option}")
     def sort_by(self, option):
         Select(self.find(self.SORT_SELECT)).select_by_visible_text(option)
 
