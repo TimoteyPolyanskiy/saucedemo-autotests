@@ -1,4 +1,5 @@
 """Base class with Selenium wrappers shared by all page objects."""
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -32,8 +33,23 @@ class BasePage:
     def get_text(self, locator):
         return self.find(locator).text
 
+    def is_displayed(self, locator):
+        """True if the element becomes visible within the timeout."""
+        try:
+            self.find(locator)
+            return True
+        except TimeoutException:
+            return False
+
+    def is_absent(self, locator):
+        """True if the element is not visible (or not in the DOM) within the timeout."""
+        return self.wait.until(EC.invisibility_of_element_located(locator))
+
     def wait_for_url(self, part):
         self.wait.until(EC.url_contains(part))
+
+    def get_value(self, locator):
+        return self.find(locator).get_attribute("value")
 
     @property
     def current_url(self):
